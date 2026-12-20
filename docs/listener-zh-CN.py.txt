@@ -1,0 +1,46 @@
+"""第 19 章配套练习。Python 3.9+，只用标准库。"""
+from math import sin, pi, exp, log1p
+
+def examples(test=False, quiet=-1):
+    freqs = [500, 625, 1250, 1375] if test else [250, 375, 1500, 1750]
+    for j, f in enumerate(freqs):
+        label = int(j >= 2)
+        amp = 0.1 if label == quiet else 1.0
+        for k in range(4):
+            phase = 0.7*k + (0.19 if test else 0)
+            yield [amp*sin(2*pi*f*i/8000 + phase) for i in range(64)], label
+
+def run(p, x, y):
+    h, dh = [0., 0.], [0.]*8
+    for i in range(2):                     # 两只核
+        j = 4*i
+        for t in range(62):                # 三点窗口
+            row = x[t:t+3] + [1.]
+            z = sum(p[j+r]*row[r] for r in range(4))
+            if z > 0:                      # ReLU 和平均池化
+                h[i] += z/62
+                for r in range(4):
+                    dh[j+r] += row[r]/62
+    z = p[8]*h[0] + p[9]*h[1] + p[10]
+    prob = 1/(1+exp(-z))
+    loss = log1p(exp(z)) - y*z
+    grad = [dh[r]*p[8+r//4] for r in range(8)] + h + [1.]
+    return prob, loss, [(prob-y)*g for g in grad]
+
+def train(epochs=150, rate=0.6):
+    p = [.19,-.47,.06,.04, .31,.07,.18,.03, -.28,.25,0.]
+    data = list(examples())
+    for step in range(epochs+1):
+        rows = [run(p, x, y) for x, y in data]
+        if step == epochs:
+            return p, sum(r[1] for r in rows)/len(data)
+        grad = [sum(r[2][j] for r in rows)/len(data) for j in range(11)]
+        p = [v-rate*g for v, g in zip(p, grad)]
+
+if __name__ == "__main__":
+    p, loss = train()
+    print("loss", round(loss, 6))
+    for quiet in (-1, 0, 1):
+        hits = sum((run(p, x, y)[0] >= .5) == y
+                   for x, y in examples(True, quiet))
+        print("quiet", quiet, "correct", hits, "/ 16")
