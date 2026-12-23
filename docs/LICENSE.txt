@@ -1,18 +1,18 @@
-RVC Sound Lab · © 2026 yomihime
+RVC Sound Lab · © 2026 如月怜 (yomihime)
 https://github.com/yomihime/rvc-sound-lab
 
 教材、オリジナルの図と合成音声は CC BY 4.0。サンプルと対話用コードは MIT。
 教材、原创图示与合成音频采用 CC BY 4.0。示例与交互代码采用 MIT。
 Text, original illustrations and synthetic audio are licensed under CC BY 4.0.
 Example code and interactive software are licensed under MIT.
-Credit yomihime, link to the license and indicate changes.
+Credit 如月怜 (yomihime), link to the license and indicate changes.
 https://creativecommons.org/licenses/by/4.0/
 Third-party materials retain their own terms.
 
 MIT License
 
 
-Copyright (c) 2026 yomihime
+Copyright (c) 2026 如月怜 (yomihime)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
